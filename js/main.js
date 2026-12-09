@@ -333,7 +333,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function open(row) {
       lastRow = row;
       var d = row.querySelector('.wk-img-col img'), m = row.querySelector('.wk-mobile');
-      q('.pm-desk').src = d ? d.src.replace('-800.webp', '.webp?v=2') : '';
+      // grande capture = dernière entrée du srcset (garde son ?v=N pour le cache)
+      const big = d && d.getAttribute('srcset') ? d.getAttribute('srcset').split(',').pop().trim().split(' ')[0] : '';
+      q('.pm-desk').src = big || (d ? d.src : '');
       q('.pm-desk').alt = row.querySelector('.wk-title').textContent;
       q('.pm-mob').style.display = m ? '' : 'none'; if (m) q('.pm-mob').src = m.src;
       var badge = row.querySelector('.wk-badge'), year = row.querySelector('.wk-year');
